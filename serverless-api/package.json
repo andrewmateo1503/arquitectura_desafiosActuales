@@ -1,0 +1,14 @@
+{
+  "name": "serverless-api",
+  "version": "1.0.0",
+  "description": "API REST en Serverless",
+  "main": "handler.js",
+  "scripts": {
+    "dev": "serverless offline start --host 0.0.0.0 --httpPort 3000"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-offline": "^13.3.3"
+  }
+}
