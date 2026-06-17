@@ -142,27 +142,3 @@ Para arrancar el entorno serverless de forma local:
 cd serverless-api
 npm run dev
 ```
-
-
-## 3. Parte 3: Respuestas a Preguntas de Análisis
-
-### 3.1. ¿Qué fue más rápido de implementar y desplegar?
-* **Implementación:** El desarrollo con **Docker** fue ligeramente más rápido en cuanto a la estructura del código, ya que sigue el modelo clásico de un servidor web tradicional con Flask en Python.
-* **Despliegue:** **Serverless** es sustancialmente más rápido para desplegar en entornos de producción reales. Con Serverless Framework, un solo comando (`serverless deploy`) empaqueta el código, crea las directivas de seguridad e interconecta de manera automatizada la función (Lambda) y el punto de acceso (API Gateway) en la nube. Con Docker, desplegar requiere configurar manualmente balanceadores de carga, repositorios de contenedores y servicios orquestados (como ECS o Kubernetes), demandando mucho más tiempo.
-
-### 3.2. ¿Qué complejidad encontraste en cada tecnología?
-* **Complejidad en Docker:**
-  * Configuración y depuración del entorno en el `Dockerfile` (administración de imágenes base, compatibilidad de ejecutables y dependencias).
-  * Configuración del mapeo de puertos de red entre la máquina local y el contenedor (`-p 5000:5000`).
-* **Complejidad en Serverless:**
-  * Curva de aprendizaje para adaptarse al paradigma orientado a eventos (procesar la estructura específica del objeto `event` y formular respuestas HTTP estructuradas).
-  * Dependencia de herramientas locales adicionales como `serverless-offline` para simular la nube localmente sin costos.
-
-### 3.3. ¿Qué arquitectura recomendarías para una aplicación con picos de alto volumen de tráfico?
-Se recomienda una **Arquitectura Serverless (FaaS)** para aplicaciones que experimentan picos de tráfico altamente variables e impredecibles.
-
-**Justificación:**
-1. **Escalabilidad Horizontal Automática e Instantánea:** La nube escala el número de ejecuciones de la función en milisegundos para responder a cada solicitud entrante sin necesidad de aprovisionar infraestructura manual.
-2. **Optimización de Costos:** No hay servidores encendidos en reposo cobrando costes fijos. Se paga únicamente por los milisegundos de procesamiento consumidos.
-3. **Mantenimiento Operacional Reducido:** El proveedor de nube se encarga de la alta disponibilidad y parches de seguridad del sistema operativo.
-```
